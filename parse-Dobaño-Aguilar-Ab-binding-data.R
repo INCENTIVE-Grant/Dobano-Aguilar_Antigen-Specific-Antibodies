@@ -20,18 +20,6 @@ options(warn=1, width=80)
 
 runInfo <- collectRunInfo(programName=PROGRAM, version=VERSION)
 
-## Formal names of strains used in the HI study. Do these match here?
-## Note: the standard says that when 'A' strains have the HxNx
-## information added, it should not be separated by a '/', but rather
-## added in parentheses.  That is: "A/Brisbane/02/2018/H1N1" -->
-## "A/Brisbane/02/2018(H1N1)".
-KnownStrains <-    c("A/Brisbane/02/2018 (H1N1)",              "A/Brisbane/57/2007 (H1N1)",
-                     "A/California/07/2019 (H1N1)",            "A/Darwin/9/2021 (H3N2)",
-                     "A/Hong Kong/4801/2014 (H3N2)",           "A/Panama/2007/1999 (H3N2)",
-                     "A/Singapore/INFIMH-16-0019/2016 (H3N2)", "A/Switzerland/9715293/2013 (H3N2)",
-                     "A/Tasmania/503/2020 (H3N2)",             "A/Victoria/2570/2019 (H1N1)",
-                     "A/Wisconsin/588/2019 (H1N1)",            "B/Austria/1359417/2021",
-                     "B/Phuket/3073/2013",                     "B/Washington/02/2019")
 
 ## Translate shortened flu virus strain names to the WHO canonical form
 StrainName <- data.frame(
@@ -46,17 +34,19 @@ StrainName <- data.frame(
                ),
 
     ## WHO Strain Name
-    Strain=c("A/Brisbane/02/2018 (H1N1)",              "A/California/04/2009 (H1N1)",
+    Strain=c("A/Brisbane/2/2018 (H1N1)",               "A/California/4/2009 (H1N1)",
              "A/Darwin/9/2021 (H3N2)",                 "A/Guangdong-Maonan/SWL1536/2019 (H1N1)",
              "A/Hong Kong/45/2019 (H3N2)",             "A/Panama/2007/1999 (H3N2)",
              "A/Singapore/INFIMH-16-0019/2016 (H3N2)", "A/Tasmania/503/2020 (H3N2)",
              "A/Wisconsin/588/2019 (H1N1)",            "B/Austria/1359417/2021",
-             "B/Phuket/3073/2013",                     "B/Washington/02/2019",
+             "B/Phuket/3073/2013",                     "B/Washington/2/2019",
              "B/Austria/1359417/2021",                 "B/Phuket/3073/2013",
-             "B/Washington/02/2019"
+             "B/Washington/2/2019"
              ),
     stringsAsFactors=FALSE
 )
+
+stopifnot(StrainName$Strain %in% KnownStrains)
 
 expectedColNames <- c("plateid", "isotype", "strain", "sample_type",
                       "id", "QIV", "group", "visit", "timepoint",
@@ -66,12 +56,13 @@ dHorz <- paste(rep('=', 80), collapse='')
 sHorz <- paste(rep('-', 80), collapse='')
 
 ## File I/O
-inFiles <- c('INCENTIVE_long_ELDERLY.xlsx', 'INCENTIVE_long_INFANTS_CHILDREN.xlsx')
+inFiles <- c("Dobaño-Aguilar_QIV-1_2024-07-19.xlsx", "Dobaño-Aguilar_QIV-2-3_2024-07-19.xlsx")
 expectedSheets <- c('incentive_elderly_long', 'incentive_child&inf_long')
 StartTime <- Sys.time()
-Today <- format(StartTime, '%Y-%m-%d')
-outFile <- paste0('INCENTIVE_QIV1_2_3-Antigen-Specific-Antibodies_', VERSION, '_', Today, '.csv')
-pltFile <- paste0('INCENTIVE_QIV1_2_3-Antigen-Specific-Antibodies_', VERSION, '_', Today, '.pdf')
+Today <- format(StartTime, '%Y%m%d')
+outRoot <- "Dobaño-Aguilar_QIV-1-2-3_2024-07-19"
+outFile <- paste0(outRoot, '_', Today, '.csv')
+pltFile <- paste0(outRoot, '_', Today, '.pdf')
 logName <- paste0(gsub('\\.R$', '', PROGRAM), '_', Today, '.log')
 
 ## Open the log file and collect all STDOUT & STDERR into the log file
@@ -90,9 +81,9 @@ cat("\nFILENAMES:\n",
     "\tInput: ", paste(inFiles, collapse=', '), "\n",
     "\t\tWorksheets:\n\t\t\t",
     paste(expectedSheets, collapse='\n\t\t\t'), "\n",
-    "\tCSV: ", outFile, "\n",
+    "\tCSV:  ", outFile, "\n",
     "\tPlot: ", pltFile, "\n",
-    "\tLog: ", logName, "\n\n",
+    "\tLog:  ", logName, "\n\n",
     sep='')
 
 ##********************************************************************************
@@ -142,22 +133,22 @@ rewriteLongData <- function(d) {
     ## NOTE: Avoid returning NA in factor columns so that selection of items is well defined.
     emptyCol <- rep(NA, nrow(d))
     res <- data.frame(
-        SampleType=d$sample_type,      # { BL, PC, TS } = blank, standard, sample
-                                       #     --> Blank, Stnd, Samp
-        Trial=d$QIV,                   # { QIV1, QIV2, QIV3 } only
-        SubjectID=d$id,                # Taken from 'id'. Not a perfect match to Becky's data
-        Day=emptyCol,                  # Complicated to compute here. See below.
-        Assay=emptyCol,                # { Antigen-specific Antibodies }
-        Strain=emptyCol,               # { WHO-nomenclature for strain }
-        Protein=emptyCol,              # { HA or NA }
-        StrainProt=d$strain,           # Name from 'strain' column
-        Isotype=d$isotype,             # { IgA, IgG, IgG1, IgG2, IgG3, IgM }
-        UreaPresent=ifelse(d$urea=='urea', TRUE, FALSE),
+        SampleType=d$sample_type,        # { BL, PC, TS } = blank, standard, sample
+                                         #     --> Blank, Stnd, Samp
+        Trial=d$QIV,                     # { QIV1, QIV2, QIV3 } only
+        SubjectID=d$id,                  # Taken from 'id'. Not a perfect match to Becky's data
+        Day=emptyCol,                    # Complicated to compute here. See below.
+        Assay=emptyCol,                  # { Antigen-specific Antibodies }
+        Strain=emptyCol,                 # { WHO-nomenclature for strain }
+        Protein=emptyCol,                # { HA or NA }
+        StrainProt=d$strain,             # Name from 'strain' column
         Dilution=as.numeric(d$dilution), # Amount that Blank, Standard or Sample was diluted
-        Value=d$mfi,                   # Numeric value measured
-        ValueUnit=rep('MFI', nrow(d)), # Median Fluorescence Intensity, MFI
-        PlateID=d$plateid,             # ID of plate (384-well) on which sample was run
-        Well=d$well,                   # Well in which sample was run (1 - 384)
+        Value=d$mfi,                     # Numeric value measured
+        ValueUnit=rep('MFI', nrow(d)),   # Median Fluorescence Intensity, MFI
+        Isotype=d$isotype,               # { IgA, IgG, IgG1, IgG2, IgG3, IgM }
+        UreaPresent=ifelse(d$urea=='urea', TRUE, FALSE),
+        PlateID=d$plateid,               # ID of plate (384-well) on which sample was run
+        Well=d$well,                     # Well in which sample was run (1 - 384)
         stringsAsFactors=FALSE)
 
     ## Clean up, change around, etc the new result, 'res'
