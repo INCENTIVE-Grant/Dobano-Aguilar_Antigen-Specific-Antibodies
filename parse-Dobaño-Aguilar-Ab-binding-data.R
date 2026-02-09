@@ -11,6 +11,7 @@
 ##
 ##********************************************************************************
 library(AnalysisHeader)
+library(lattice)
 library(readxl)
 source('Controlled-Vocab.R')
 
@@ -56,7 +57,8 @@ dHorz <- paste(rep('=', 80), collapse='')
 sHorz <- paste(rep('-', 80), collapse='')
 
 ## File I/O
-inFiles <- c("Dobaño-Aguilar_QIV-1_2024-07-19.xlsx", "Dobaño-Aguilar_QIV-2-3_2024-07-19.xlsx")
+inFiles <- c("Dobaño-Aguilar_QIV-1_2024-07-19.xlsx",
+             "Dobaño-Aguilar_QIV-2-3_2024-07-19.xlsx")
 expectedSheets <- c('incentive_elderly_long', 'incentive_child&inf_long')
 StartTime <- Sys.time()
 Today <- format(StartTime, '%Y%m%d')
@@ -77,6 +79,8 @@ if( !interactive() ) {
 
 print(runInfo)
 
+cat("\nControlled Vocabulary version:", VocabVersion, "\n")
+
 cat("\nFILENAMES:\n",
     "\tInput: ", paste(inFiles, collapse=', '), "\n",
     "\t\tWorksheets:\n\t\t\t",
@@ -89,6 +93,30 @@ cat("\nFILENAMES:\n",
 ##********************************************************************************
 ##                               SUBROUTINES
 ##********************************************************************************
+#' myPMax - a replacement for the pmax() function that ignores NA values
+#'
+#' @param x - vector of values to compare
+#' @param y - vector of values to compare
+#' @return z - vector of pairwise 'max' results, ignoring NA if possible. Returns
+#'    non-NA value or, if both x & y values are NA, then returns NA.
+myPMax <- function(x, y) {
+    stopifnot(is.numeric(x), is.numeric(y), length(x) == length(y))
+    ## Initialize the variables
+    result <- rep(NA_real_, length(x) )
+    inxNAx <- is.na(x)
+    inxNAy <- is.na(y)
+    inxOk <- !inxNAx & !inxNAy
+
+    ## Compute the max for where a pair exists
+    result[inxOk] <- ifelse(x[inxOk] > y[inxOk], x[inxOk], y[inxOk])
+
+    ## Compute the max for when a value is missing. If both are missing, pick the 'y' NA value.
+    result[inxNAx] <- y[inxNAx]
+    result[inxNAy] <- x[inxNAy]
+
+    return(result)
+}
+
 ## Data are well organized. Minor re-write to CSV to have consistent columns
 ## names and contents.
 ##
@@ -148,8 +176,8 @@ rewriteLongData <- function(d) {
         Isotype=d$isotype,               # { IgA, IgG, IgG1, IgG2, IgG3, IgM }
         UreaPresent=ifelse(d$urea=='urea', TRUE, FALSE),
         PlateID=d$plateid,               # ID of plate (384-well) on which sample was run
-        Well=d$well,                     # Well in which sample was run (1 - 384)
-        stringsAsFactors=FALSE)
+        Well=d$well                      # Well in which sample was run (1 - 384)
+    )
 
     ## Clean up, change around, etc the new result, 'res'
     res$Assay <- 'SpecAb'  # FIXME: Better abbreviation for "Antigen-specific Antibodies"
@@ -160,7 +188,7 @@ rewriteLongData <- function(d) {
     res$Strain <- StrainName$Strain[inx]
     stopifnot(is.na(res$Strain) == FALSE)
 
-    ## Convert Protein "NA" to a more R-friendly name
+    ## Convert Protein "NA" to a more R-friendly name, that is not the word: NA
     res$Protein[ res$Protein == "NA" ] <- 'pNA'
     res$Protein[ res$Protein == "HA" ] <- 'pHA'
 
@@ -177,7 +205,7 @@ rewriteLongData <- function(d) {
                            ifelse(res$SampleType[inx] == 'PC', 'Stnd',
                            ifelse(res$SampleType[inx] == 'TS', 'Samp', 'Error')))
 
-    ## Want no 'NA' Trial values. If "no trial", say so.
+    ## Want no 'NA' Trial values. If "no trial", say so, writing 'None'.
     inx <- is.na(res$Trial) & !(res$SubjectID %in% c('ERA001', 'ERA002'))
     if(any(res$SampleType[inx] == 'Samp') ) {
         cat("Samples found not associated with a Trial:\n")
@@ -264,7 +292,6 @@ for(f in inFiles) {
 
 ##********************************************************************************
 ## Revamp the "StrainProt" column
-## Place 'sa' data into a "cube": Subject, Day, Strain, Prot, Isotype
 strainprots <- sort(unique(result$StrainProt))
 
 cat("\nReplace Strain-Protein tag\n")
@@ -275,7 +302,8 @@ newSP <- NULL
 for(nm in strainprots) {
     inx <- which(result$StrainProt == nm)[1]
     newSP <- c(newSP,
-               paste0(result$Protein[inx], '_', gsub('^([AB]/[A-Za-z ]*)[/-].*$', '\\1', result$Strain[inx]))
+               paste0(result$Protein[inx], '_',
+                      gsub('^([AB]/[A-Za-z ]*)[/-].*$', '\\1', result$Strain[inx]))
                )
 }
 
@@ -298,13 +326,101 @@ result$SubjectID[ result$SubjectID == 'blanc' ] <- 'BL'
 
 if(1 == 1) {
     ## Perform the CSV creation
+    cat("Writing CSV of", nrow(result), "rows x", ncol(result), "columns.\n")
     write.csv(result, file=outFile, row.names=FALSE)
 } else {
     ## Don't write CSV and say so in the log
     cat("\n*** CSV not created.\n\n")
 }
 
+##********************************************************************************
+## Basic plots of data
 
+## By trial and assay, show the distribution of the data on different days
+for(trial in TrialNames) {
+    if(trial == 'None') next
+
+    inx <- (result$SampleType == 'Samp') & (result$Trial == trial) &
+        (result$UreaPresent == FALSE)
+    ## Simplfy life by pulling out this chunk of data
+    d <- result[inx,]
+    for(sp in sort(unique(d$StrainProt))) {
+        print(bwplot(Value ~ Day|Isotype, d,
+                     subset=(StrainProt == sp),
+                     scale=list(y=list(log=10)),
+                     main=paste0(trial, ':', sp)
+                     ))
+    }
+}
+
+## By trial and assay, show Pre-Vax against Post-Vax. Simple scatter plot.
+cat("\nStarting xyplot() routine for Pre-Vax vs Post-Vax:\n")
+for(trial in TrialNames) {
+    if(trial == 'None') next
+
+    inx <- (result$SampleType == 'Samp') & (result$Trial == trial) &
+        (result$UreaPresent == FALSE)
+    d <- result[inx,]
+
+    ## Plot Pre-Vax vs Post-Vax - need a new temporary data frame, 'tmp'
+    days <- sort(unique(d$Day))
+    day0 <- days[1]
+    dayN <- days[-1]
+    strainprots <- sort(unique(d$StrainProt))
+    isotypes <- sort(unique(d$Isotype))
+    subjects <- sort(unique(d$SubjectID))
+
+    ## Create the fully-expanded, all possible cases data frame, tmp.
+    ## Always have columns: Day0 (aka PreVax) and DayN (however many) and PostVax.
+    ## Also have all Subjects and all combo of StrainProt and Isotype. Will end up
+    ## with lots of NA as not all cases were measured.
+    lenSP  <- length(strainprots)
+    lenIso <- length(isotypes)
+    lenSub <- length(subjects)
+    N <- lenSP * lenIso * lenSub
+    emptyCol <- rep(NA_real_, length=N)
+    tmp <- data.frame(
+        SubjectID=  rep( subjects, times=lenSP*lenIso ),
+        StrainProt= rep( rep(strainprots, each=lenSub), times=lenIso ),
+        Isotype=    rep( rep(isotypes, each=lenSub),    each=lenSP )
+    )
+    ## Create the storage for the Day information (d$Value)
+    for(i in days) { tmp[[i]] <- emptyCol }
+
+    ## Loop, filling the data in Days columns
+    for(sp in strainprots) {
+        for(it in isotypes) {
+            for(day in days) {
+                inxD <- (d$StrainProt == sp) & (d$Isotype == it) & (d$Day == day)
+                stopifnot(duplicated(d$SubjectID[inxD]) == FALSE)
+                inxT <- (tmp$StrainProt == sp) & (tmp$Isotype == it)
+                stopifnot(sum(inxT) == lenSub)
+                inxM <- match(tmp$SubjectID[inxT], d$SubjectID[inxD])
+                tmp[[day]][inxT][ !is.na(inxM) ] <- d$Value[inxD][ inxM[ !is.na(inxM) ] ]
+            }
+        }
+    }
+
+    if(length(dayN) > 1) {
+        tmp$PostVax <- myPMax(tmp[, dayN[1]], tmp[, dayN[2]])
+    } else {
+        colnames(tmp)[colnames(tmp) == dayN] <- 'PostVax'
+    }
+    colnames(tmp)[colnames(tmp) == 'D000'] <- 'PreVax'
+
+    ## Finally plot the data
+    for(sp in strainprots) {
+        print(xyplot(PostVax ~ PreVax | Isotype, data=tmp,
+                     panel = function(x, y) {
+            panel.xyplot(x, y)
+            panel.abline(a=0, b=1, col.line='SkyBlue')
+        },
+        subset=(StrainProt == sp),
+        scale=list(x=list(log=10), y=list(log=10)),
+        main=paste0(trial, ':', sp)
+        ))
+    }
+}
 
 ##********************************************************************************
 ## Close up
@@ -312,6 +428,9 @@ doneTime <- Sys.time()
 if( !interactive() ) {
     cat("\nCompleted:", format(doneTime, "%Y-%m-%d %H:%M:%S"), "\n")
     cat("\tElapsed time:", doneTime - StartTime, "\n")
+
+    ## Close the pdf file
+    err <- dev.off()
 
     ## Close up the log file (file = NULL)
     sink(type='message')
