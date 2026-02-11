@@ -8,6 +8,7 @@
 ## VERSION HISTORY
 ## [2024-10-03 MeD] Initial version
 ## [2025-10-20 MeD] Updated for modified upload using Controlled Vocabulary.
+## [2026-02-11 MeD] Fixed bug around QIV3 samples ERA001 & ERA002 with Trial=='None'. (v2.1)
 ##
 ##********************************************************************************
 library(AnalysisHeader)
@@ -16,8 +17,8 @@ library(readxl)
 source('Controlled-Vocab.R')
 
 PROGRAM <- 'parse-Dobaño-Aguilar-Ab-binding-data.R'
-VERSION <- 'v2.0'
-options(warn=1, width=80)
+VERSION <- 'v2.1'
+options(warn=1, width=132)
 
 runInfo <- collectRunInfo(programName=PROGRAM, version=VERSION)
 
@@ -151,13 +152,14 @@ myPMax <- function(x, y) {
 ## Arnaud Marchand Data:
 ##    "SampleType", "Trial", "SubjectID", "Day", "Assay", "Strain", "Protein", "StrainProt",
 ##    "Dilution","Value","Plate","Well"
+##
 rewriteLongData <- function(d) {
     expectedCols <- c("plateid", "well", "isotype", "strain", "sample_type", "id",
                       "QIV", "group", "visit", "dilution", "urea", "mfi", "log10mfi"
                       )
     stopifnot(expectedCols %in% colnames(d) )
 
-    ## Create an empty (single-row) data frame. Delete this row before returning result.
+    ## Create an empty data frame, 'res'.
     ## NOTE: Avoid returning NA in factor columns so that selection of items is well defined.
     emptyCol <- rep(NA, nrow(d))
     res <- data.frame(
@@ -186,9 +188,9 @@ rewriteLongData <- function(d) {
     res$Strain  <- gsub('_.*$', '', res$StrainProt)
     inx <- match(res$Strain, StrainName$Nickname)
     res$Strain <- StrainName$Strain[inx]
-    stopifnot(is.na(res$Strain) == FALSE)
+    stopifnot( is.na(res$Strain) == FALSE)
 
-    ## Convert Protein "NA" to a more R-friendly name, that is not the word: NA
+    ## Convert Protein "NA" to a more R-friendly name, that is not the reserved word: NA
     res$Protein[ res$Protein == "NA" ] <- 'pNA'
     res$Protein[ res$Protein == "HA" ] <- 'pHA'
 
@@ -199,20 +201,25 @@ rewriteLongData <- function(d) {
     res$Dilution <- ifelse(is.na(res$Dilution), 1.0,
                     ifelse(res$Dilution == 0, 1.0, res$Dilution))
 
-    ## Convert the (spelling of) sample types
+    ## Convert the (spelling of) sample types. Leave the NA alone.
     inx <- !is.na(res$SampleType)
     res$SampleType[inx] <- ifelse(res$SampleType[inx] == 'BL', 'Blank',
                            ifelse(res$SampleType[inx] == 'PC', 'Stnd',
                            ifelse(res$SampleType[inx] == 'TS', 'Samp', 'Error')))
 
-    ## Want no 'NA' Trial values. If "no trial", say so, writing 'None'.
-    inx <- is.na(res$Trial) & !(res$SubjectID %in% c('ERA001', 'ERA002'))
+    ## FIXME - why is ERA001 not in QIV3?
+    #browser()
+    inx <- is.na(res$Trial) & (res$SubjectID %in% c('ERA001', 'ERA002'))
     if(any(res$SampleType[inx] == 'Samp') ) {
         cat("Samples found not associated with a Trial:\n")
-        print(res[inx,])
+        print(res[inx, c('SampleType', 'Trial', 'SubjectID', 'Day', 'Strain', 'Isotype', 'Value')])
+        cat("Updating samples,", paste(sort(unique(res$SubjectID[inx])), collapse=', '), ", to QIV3.\n")
+        res$Trial[inx] <- 'QIV3'
     }
-    stopifnot( res$SampleType[inx] %in% c('Blank', 'Stnd') )
+
+    ## Want no 'NA' Trial values. If "no trial", say so, writing 'None'.
     inx <- is.na(res$Trial)
+    stopifnot( res$SampleType[inx] %in% c('Blank', 'Stnd') )
     inxST <- inx & (res$SampleType == 'Blank')
     res$Trial[inxST] <- 'BL'
     inxST <- inx & (res$SampleType == 'Stnd')
@@ -221,10 +228,14 @@ rewriteLongData <- function(d) {
     res$Trial[inxST] <- 'None'
 
     ## Convert "Visit" into "Day" to match HAI data. Depends on which Trial.
+    cat("\nWhat 'Visit' days exist:\n")
+    print(table(d$visit, useNA='ifany'))
+
     if(any(res$Trial %in% 'QIV1')) {
         res$Day <- ifelse(d$visit == 'V2', 'D000',
                    ifelse(d$visit == 'V5', 'D028', 'Control'))
     }
+
     if(any(res$Trial %in% c('QIV2', 'QIV3'))) {
         res$Day <- ifelse(is.na(d$visit), 'Control',
                    ifelse(d$visit == 'V1', 'D000',
@@ -348,7 +359,9 @@ for(trial in TrialNames) {
         print(bwplot(Value ~ Day|Isotype, d,
                      subset=(StrainProt == sp),
                      scale=list(y=list(log=10)),
-                     main=paste0(trial, ':', sp)
+                     main=paste0(trial, ':', sp),
+                     xlab='Visit Day',
+                     ylab='MFI'
                      ))
     }
 }
@@ -401,11 +414,16 @@ for(trial in TrialNames) {
         }
     }
 
+    ## Summarize the Post-Vax info to a single, maximum value.
+    ## FIXME: Cox lab uses D003 if both D030 and D058 are NA. I can't do that here.
     if(length(dayN) > 1) {
+        ## Multiple post-vaccination days require a summarization
         tmp$PostVax <- myPMax(tmp[, dayN[1]], tmp[, dayN[2]])
     } else {
+        ## If there is only on post-vax day, that is what we are after
         colnames(tmp)[colnames(tmp) == dayN] <- 'PostVax'
     }
+    ## D000 is always the pre-vaccination day
     colnames(tmp)[colnames(tmp) == 'D000'] <- 'PreVax'
 
     ## Finally plot the data
@@ -417,7 +435,9 @@ for(trial in TrialNames) {
         },
         subset=(StrainProt == sp),
         scale=list(x=list(log=10), y=list(log=10)),
-        main=paste0(trial, ':', sp)
+        main=paste0(trial, ':', sp),
+        xlab='Pre-vaccination MFI',
+        ylab='Post-vaccination MFI'
         ))
     }
 }
