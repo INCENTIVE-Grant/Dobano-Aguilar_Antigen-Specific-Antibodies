@@ -1,9 +1,13 @@
-*~
 2024-07-19_Ruth-Aguilar-Luminex
-Controlled-Vocab.R
+*~
 *.csv
-TO-UPLOAD
-INCENTIVE_long_ELDERLY.xlsx
-INCENTIVE_long_INFANTS_CHILDREN.xlsx
 *.pdf
 *.log
+Controlled-Vocab.R
+TO-UPLOAD
+Dobaño-Aguilar_QIV-1_2024-07-19.xlsx
+Dobaño-Aguilar_QIV-2-3_2024-07-19.xlsx
+INCENTIVE_long_ELDERLY.xlsx
+INCENTIVE_long_INFANTS_CHILDREN.xlsx
+# Include the LOG file as part of the tracked files
+!parse-Dobaño-Aguilar-Ab-binding-data_*.log

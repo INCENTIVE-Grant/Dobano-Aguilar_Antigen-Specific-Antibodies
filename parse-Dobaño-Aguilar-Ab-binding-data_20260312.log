@@ -1,0 +1,988 @@
+----------------------------------------------------------------------------------------------------------------------------------
+Program: parse-Dobaño-Aguilar-Ab-binding-data.R
+Version: v2.2, Git Tag: v2.1
+Run Date: 2026-03-12 19:45:05 EDT
+User: hvp
+Hostname: xena
+Working Dir: /home/hvp/Documents/Projects/2025-10-20_Dobaño_Zenodo-Upload
+Arguments: 
+----------------------------------------------------------------------------------------------------------------------------------
+R version 4.5.0 (2025-04-11)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 24.04.4 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] readxl_1.4.5       lattice_0.22-5     AnalysisHeader_1.6
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.0   cellranger_1.1.0 grid_4.5.0      
+---------------------------------------------------------------------------------------------------------------------------------- 
+
+Controlled Vocabulary version: v1.6.1 
+
+FILENAMES:
+	Input: Dobaño-Aguilar_QIV-1_2024-07-19.xlsx, Dobaño-Aguilar_QIV-2-3_2024-07-19.xlsx
+		Worksheets:
+			incentive_elderly_long
+			incentive_child&inf_long
+	CSV:  Dobaño-Aguilar_QIV-1-2-3_2024-07-19_20260312.csv
+	Plot: Dobaño-Aguilar_QIV-1-2-3_2024-07-19_20260312.pdf
+	Log:  parse-Dobaño-Aguilar-Ab-binding-data_20260312.log
+
+================================================================================ 
+Reading file: Dobaño-Aguilar_QIV-1_2024-07-19.xlsx 
+	Sheets: incentive_elderly_long, data dictionary 
+--------------------------------------------------------------------------------
+Read a sheet of: 23324 rows x 17 cols.
+
+Columns and Types:
+   Number        Name      Type
+1       1     plateid character
+2       2        well character
+3       3     isotype character
+4       4      strain character
+5       5 sample_type character
+6       6          id character
+7       7         QIV character
+8       8       group character
+9       9       visit character
+10     10   timepoint character
+11     11         age character
+12     12   age_range character
+13     13         sex character
+14     14    dilution    double
+15     15        urea character
+16     16         mfi    double
+17     17    log10mfi    double
+
+Column values:
+
+Values in column 'plateid':
+
+ pl03  pl04 
+18816  4508 
+
+Values in column 'isotype':
+
+ IgA  IgG IgG1 IgG2 IgG3 IgG4  IgM 
+3332 3332 3332 3332 3332 3332 3332 
+
+Values in column 'strain':
+
+        A/Brisbane/H1N1_HA       A/California/H1N1_HA       A/California/H1N1_NA    A/Darwin/H3N2_HA_vacc22 
+                      1666                       1666                       1666                       1666 
+A/Guangdong-Maonan/H1N1_HA        A/Hong Kong/H3N2_HA        A/Hong Kong/H3N2_NA           A/Panama/H3N2_HA 
+                      1666                       1666                       1666                       1666 
+       A/Singapore/H3N2_HA  A/Tasmania/H3N2_HA_vacc21 A/Wisconsin/H1N1_HA_vacc22    B/Austria/Vic_HA_vacc22 
+                      1666                       1666                       1666                       1666 
+    B/Phuket/Yam_HA_vacc22 B/Washington/Vic_HA_vacc21 
+                      1666                       1666 
+
+Values in column 'sample_type':
+
+   BL    PC    TS 
+  784  2940 19600 
+
+Values in column 'id':
+
+ATW003 ATW005 ATW010 ATW011 ATW012 ATW013 ATW019 ATW021 ATW023 ATW024 ATW025 ATW026 ATW028 ATW029 ATW031 ATW035 ATW036 ATW037 
+   392    392    392    392    392    392    392    392    392    392    392    392    392    392    392    392    392    392 
+ATW038 ATW039 ATW040 ATW041 ATW042 ATW043 ATW044 ATW045 ATW046 ATW047 ATW048 ATW051 ATW052 ATW053 ATW054 ATW055 ATW056 ATW057 
+   392    392    392    392    392    392    392    392    392    392    392    392    392    392    392    392    392    392 
+ATW058 ATW059 ATW063 ATW064 ATW065 ATW066 ATW067 ATW069 ATW070 ATW071 ATW072 ATW074 ATW075 ATW076  blanc   PC01   PC02   PC03 
+   392    392    392    392    392    392    392    392    392    392    392    392    392    392    784    294    294    294 
+  PC04   PC05   PC06   PC07   PC08   PC09   PC10 
+   294    294    294    294    294    294    294 
+
+Values in column 'QIV':
+	Replacing 3724 'NA' with real NA.
+
+ QIV1  <NA> 
+19600  3724 
+
+Values in column 'group':
+	Replacing 3724 'NA' with real NA.
+
+elderly    <NA> 
+  19600    3724 
+
+Values in column 'visit':
+
+  BL   PC   V2   V5 
+ 784 2940 9800 9800 
+
+Values in column 'timepoint':
+	Replacing 3724 'NA' with real NA.
+
+  D0  D28 <NA> 
+9800 9800 3724 
+
+Values in column 'dilution':
+
+    0  0.05 0.152 0.457 1.371 1.953 3.906 4.115 7.812 12.34 15.62    25 31.25 37.03  62.5   100 111.1   125   250 333.3   500  1000 
+  784    42    42    42    42   126   126    42   238    42   238  8456   238    42   238  5600    42   252   252    42  5852   294 
+ 2000  4000 
+  126   126 
+
+Values in column 'urea':
+
+no_urea    urea 
+  12348   10976 
+
+What 'Visit' days exist:
+
+  BL   PC   V2   V5 
+ 784 2940 9800 9800 
+-------------------------------------------------------------------------------- 
+Converting 'Visit' to 'Day'.
+Table of 'Day':
+
+Control    D000    D028 
+   3724    9800    9800 
+================================================================================ 
+Reading file: Dobaño-Aguilar_QIV-2-3_2024-07-19.xlsx 
+	Sheets: incentive_child&inf_long, data dictionary 
+--------------------------------------------------------------------------------
+Read a sheet of: 32928 rows x 13 cols.
+
+Columns and Types:
+   Number        Name      Type
+1       1     plateid character
+2       2        well character
+3       3     isotype character
+4       4      strain character
+5       5 sample_type character
+6       6          id character
+7       7         QIV character
+8       8       group character
+9       9       visit character
+10     10    dilution character
+11     11        urea character
+12     12         mfi    double
+13     13    log10mfi    double
+
+Column values:
+
+Values in column 'plateid':
+
+ pl01  pl02 
+18144 14784 
+
+Values in column 'isotype':
+
+ IgA  IgG IgG1 IgG2 IgG3 IgG4  IgM 
+4704 4704 4704 4704 4704 4704 4704 
+
+Values in column 'strain':
+
+        A/Brisbane/H1N1_HA       A/California/H1N1_HA           A/Darwin/H3N2_HA A/Guangdong-Maonan/H1N1_HA 
+                      2744                       2744                       2744                       2744 
+       A/Hong Kong/H3N2_HA           A/Panama/H3N2_HA        A/Singapore/H3N2_HA         A/Tasmania/H3N2_HA 
+                      2744                       2744                       2744                       2744 
+       A/Wisconsin/H1N1_HA               B/Austria_HA                B/Phuket_HA            B/Washington_HA 
+                      2744                       2744                       2744                       2744 
+
+Values in column 'sample_type':
+
+   BL    PC    TS 
+  672  3360 28896 
+
+Values in column 'id':
+
+    BL CHU001 CHU002 CHU003 CHU004 CHU005 CHU006 CHU007 CHU008 CHU009 CHU010 CHU011 CHU012 CHU013 CHU015 CHU016 CHU017 CHU018 
+   672    336    168    336    336    336    336    336    336    168    168    336    336    168    336    336    336    168 
+CHU019 CHU020 CHU021 CHU022 CHU023 CHU024 CHU025 CHU026 CHU027 CHU028 CHU029 CHU030 CHU031 ERA001 ERA002   PC01   PC02   PC03 
+   336    336    336    336    336    336    336    336    336    336    168    336    168    336    336    336    336    336 
+  PC04   PC05   PC06   PC07   PC08   PC09   PC10 UIB001 UIB002 UIB003 UIB004 UIB005 UIB006 UIB007 UIB008 UIB009 UIB010 UIB011 
+   336    336    336    336    336    336    336    504    504    504    504    168    504    504    336    168    504    336 
+UIB012 UIB013 UIB014 UIB015 UIB017 UIB018 UIB019 UIB020 UIB021 UIB022 UIB023 UIB024 UIB025 UIB026 UIB027 UIB028 UIB029 UIB030 
+   504    504    504    336    504    336    504    504    504    504    336    336    336    336    168    504    336    504 
+UIB031 UIB032 UIB033 UIB034 UIB035 UIB036 UIB037 UIB038 UIB039 UIB040 UIB041 UIB043 UIB044 UIB045 UIB046 UIB047 UIB048 UIB049 
+   504    336    336    504    504    336    336    504    336    336    336    336    504    504    504    336    504    168 
+
+Values in column 'QIV':
+	Replacing 672 'NA' with real NA.
+
+   BL    PC  QIV2  QIV3  <NA> 
+  672  3360 19320  8904   672 
+
+Values in column 'group':
+	Replacing 672 'NA' with real NA.
+
+      BL children  infants       PC     <NA> 
+     672    19320     8904     3360      672 
+
+Values in column 'visit':
+	Replacing 4032 'NA' with real NA.
+
+   V1    V3    V4  <NA> 
+12600  7224  9072  4032 
+
+Values in column 'dilution':
+	Replacing 672 'NA' with real NA.
+
+               0.05               0.152 0.45700000000000002               1.371  1.9530000000000001                 100 
+                 48                  48                  48                  48                 144                8256 
+               1000               111.1               12.34                 125               15.62                2000 
+                336                  48                  48                 288                 288                 144 
+                 25                 250  3.9060000000000001               31.25               333.3               37.03 
+              12384                 288                 144                 288                  48                  48 
+ 4.1150000000000002                4000                 500                62.5  7.8120000000000003                <NA> 
+                 48                 144                8544                 288                 288                 672 
+
+Values in column 'urea':
+
+no_urea    urea 
+  16464   16464 
+Samples found not associated with a Trial:
+      SampleType Trial SubjectID Day                                 Strain Isotype   Value
+9577        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgA    91.0
+9578        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgA    84.5
+9579        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgA   124.0
+9580        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgA    81.0
+9581        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgA    81.0
+9582        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgA    75.0
+9583        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgA   108.0
+9584        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgA    89.0
+9585        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgA   126.0
+9586        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgA   107.0
+9587        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgA   130.0
+9588        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgA   101.0
+9589        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgA    90.0
+9590        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgA    80.0
+9591        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgA    87.0
+9592        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgA    73.5
+9593        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgA   125.5
+9594        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgA    92.0
+9595        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgA   143.0
+9596        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgA   129.0
+9597        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgA   126.0
+9598        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgA   132.0
+9599        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgA   125.5
+9600        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgA   133.0
+9601        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgA   174.0
+9602        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgA   132.0
+9603        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgA   136.0
+9604        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgA   144.0
+9605        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgA   125.0
+9606        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgA   112.0
+9607        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgA   160.5
+9608        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgA   124.0
+9609        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgA    95.0
+9610        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgA    90.0
+9611        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgA    99.0
+9612        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgA    93.0
+9613        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgA   115.0
+9614        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgA   101.0
+9615        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgA   112.0
+9616        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgA    95.0
+9617        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgA   137.0
+9618        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgA   125.0
+9619        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgA   162.0
+9620        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgA   156.0
+9621        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgA   152.0
+9622        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgA   120.0
+9623        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgA   536.0
+9624        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgA   469.0
+9625        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgG  2683.5
+9626        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgG   636.0
+9627        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgG  3875.0
+9628        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgG  1345.0
+9629        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgG  1167.5
+9630        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgG   865.0
+9631        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgG  2173.5
+9632        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgG   875.5
+9633        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgG   797.0
+9634        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgG   733.0
+9635        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgG  2233.0
+9636        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgG  1581.0
+9637        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgG   559.5
+9638        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgG   385.0
+9639        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgG  5357.0
+9640        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgG   341.0
+9641        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgG  5413.0
+9642        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgG  4357.5
+9643        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgG 11707.5
+9644        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgG  9700.5
+9645        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgG  1123.0
+9646        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgG   490.5
+9647        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgG  4947.5
+9648        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgG  1613.5
+9649        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgG  2658.5
+9650        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgG  1548.0
+9651        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgG  1523.5
+9652        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgG   760.5
+9653        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgG  1897.0
+9654        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgG  1017.0
+9655        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgG 21105.0
+9656        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgG  8220.0
+9657        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgG   503.0
+9658        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgG   359.0
+9659        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgG  3649.0
+9660        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgG  1029.0
+9661        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgG   411.5
+9662        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgG   275.5
+9663        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgG  7320.0
+9664        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgG   788.5
+9665        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgG  3036.0
+9666        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgG   899.5
+9667        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgG  7258.0
+9668        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgG  1504.0
+9669        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgG  1091.5
+9670        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgG   986.5
+9671        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgG 39214.0
+9672        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgG 26819.0
+9673        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG1    82.5
+9674        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG1    75.0
+9675        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG1    80.5
+9676        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG1    78.0
+9677        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG1    80.0
+9678        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG1    85.0
+9679        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG1   106.0
+9680        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG1    97.5
+9681        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG1   104.5
+9682        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG1    98.0
+9683        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG1   112.5
+9684        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG1   104.5
+9685        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG1    73.5
+9686        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG1    65.0
+9687        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG1   100.5
+9688        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG1    74.0
+9689        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG1   119.0
+9690        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG1    79.0
+9691        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG1   175.0
+9692        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG1   118.0
+9693        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG1   107.0
+9694        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG1   135.5
+9695        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG1   122.5
+9696        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG1    99.0
+9697        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG1   116.5
+9698        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG1   109.5
+9699        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG1   119.5
+9700        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG1   114.5
+9701        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG1    90.0
+9702        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG1    77.0
+9703        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG1   896.5
+9704        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG1   200.0
+9705        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG1    84.0
+9706        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG1    85.5
+9707        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG1    87.5
+9708        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG1    86.0
+9709        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG1    93.5
+9710        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG1    98.0
+9711        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG1   132.0
+9712        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG1    82.5
+9713        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG1   122.0
+9714        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG1   123.0
+9715        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG1   131.0
+9716        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG1   140.5
+9717        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG1   122.0
+9718        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG1   103.0
+9719        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG1  5190.0
+9720        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG1  2470.0
+9721        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG2    71.0
+9722        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG2    74.0
+9723        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG2    82.0
+9724        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG2    79.0
+9725        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG2    90.0
+9726        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG2    80.0
+9727        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG2    92.0
+9728        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG2    72.0
+9729        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG2   116.0
+9730        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG2   102.0
+9731        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG2   105.0
+9732        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG2   109.0
+9733        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG2    76.0
+9734        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG2    74.0
+9735        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG2    56.0
+9736        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG2    61.0
+9737        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG2    85.5
+9738        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG2    98.5
+9739        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG2    89.0
+9740        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG2    84.0
+9741        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG2   129.0
+9742        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG2   117.0
+9743        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG2   126.5
+9744        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG2   103.0
+9745        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG2   109.5
+9746        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG2   106.5
+9747        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG2   107.0
+9748        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG2   101.0
+9749        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG2    86.0
+9750        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG2    72.0
+9751        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG2    79.5
+9752        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG2    84.0
+9753        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG2    94.0
+9754        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG2    89.0
+9755        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG2    96.0
+9756        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG2    73.0
+9757        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG2    90.0
+9758        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG2    96.5
+9759        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG2    91.0
+9760        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG2    94.0
+9761        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG2   119.0
+9762        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG2   118.0
+9763        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG2   143.0
+9764        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG2   114.0
+9765        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG2   144.0
+9766        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG2   117.0
+9767        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG2   137.5
+9768        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG2   124.0
+9769        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG3    80.0
+9770        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG3    75.0
+9771        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG3   655.5
+9772        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG3   302.0
+9773        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG3   101.0
+9774        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG3    83.0
+9775        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG3   207.5
+9776        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG3   151.0
+9777        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG3   109.0
+9778        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG3   106.0
+9779        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG3   231.0
+9780        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG3   200.0
+9781        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG3    86.0
+9782        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG3    73.0
+9783        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG3   225.5
+9784        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG3   119.5
+9785        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG3    87.5
+9786        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG3    82.0
+9787        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG3  1022.0
+9788        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG3   879.0
+9789        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG3   120.5
+9790        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG3   119.0
+9791        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG3   540.0
+9792        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG3   324.0
+9793        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG3   110.5
+9794        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG3   120.0
+9795        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG3   152.0
+9796        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG3   154.5
+9797        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG3    93.0
+9798        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG3    92.5
+9799        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG3  1241.0
+9800        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG3   513.0
+9801        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG3    79.0
+9802        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG3    91.0
+9803        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG3   346.0
+9804        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG3   218.0
+9805        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG3    92.0
+9806        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG3    86.0
+9807        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG3   329.0
+9808        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG3   214.0
+9809        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG3   132.0
+9810        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG3   113.0
+9811        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG3   717.0
+9812        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG3   407.0
+9813        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG3   141.0
+9814        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG3   125.0
+9815        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG3   432.5
+9816        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG3   463.0
+9817        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG4    85.0
+9818        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG4    84.0
+9819        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG4    69.0
+9820        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021    IgG4    78.5
+9821        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG4    84.5
+9822        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG4    66.0
+9823        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG4    71.5
+9824        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)    IgG4    82.0
+9825        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG4   106.0
+9826        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG4   116.0
+9827        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG4   103.0
+9828        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)    IgG4    99.5
+9829        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG4    72.5
+9830        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG4    79.0
+9831        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG4    68.5
+9832        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)    IgG4    80.0
+9833        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG4    76.0
+9834        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG4    70.0
+9835        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG4    75.0
+9836        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG4    72.0
+9837        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG4    97.0
+9838        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG4   118.0
+9839        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG4   117.0
+9840        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)    IgG4   109.0
+9841        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG4   101.0
+9842        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG4   108.0
+9843        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG4   109.0
+9844        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)    IgG4   107.0
+9845        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG4    63.0
+9846        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG4    87.0
+9847        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG4    96.0
+9848        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013    IgG4    85.5
+9849        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG4    86.0
+9850        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG4    70.5
+9851        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG4    78.0
+9852        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG4    96.0
+9853        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG4    98.5
+9854        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG4    99.0
+9855        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG4    88.0
+9856        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)    IgG4    86.5
+9857        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG4   122.0
+9858        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG4   123.0
+9859        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG4   121.0
+9860        Samp  <NA>    ERA001  NA                    B/Washington/2/2019    IgG4   126.5
+9861        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG4   133.5
+9862        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG4   135.0
+9863        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG4   131.5
+9864        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)    IgG4   140.5
+9865        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgM   158.5
+9866        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgM    83.0
+9867        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgM   230.5
+9868        Samp  <NA>    ERA001  NA                 B/Austria/1359417/2021     IgM    79.0
+9869        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgM   188.0
+9870        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgM    86.0
+9871        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgM   199.5
+9872        Samp  <NA>    ERA001  NA               A/Brisbane/2/2018 (H1N1)     IgM   100.0
+9873        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgM   328.0
+9874        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgM   147.0
+9875        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgM   217.5
+9876        Samp  <NA>    ERA001  NA             A/California/4/2009 (H1N1)     IgM   113.0
+9877        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgM   167.0
+9878        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgM    83.0
+9879        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgM   213.0
+9880        Samp  <NA>    ERA001  NA                 A/Darwin/9/2021 (H3N2)     IgM   102.0
+9881        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgM  1356.5
+9882        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgM   124.0
+9883        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgM   973.0
+9884        Samp  <NA>    ERA001  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgM   139.0
+9885        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgM   187.0
+9886        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgM   124.0
+9887        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgM   209.5
+9888        Samp  <NA>    ERA001  NA             A/Hong Kong/45/2019 (H3N2)     IgM   133.0
+9889        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgM  4123.0
+9890        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgM   483.0
+9891        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgM  1970.0
+9892        Samp  <NA>    ERA001  NA              A/Panama/2007/1999 (H3N2)     IgM   129.5
+9893        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgM   535.0
+9894        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgM    88.5
+9895        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgM  1689.0
+9896        Samp  <NA>    ERA001  NA                     B/Phuket/3073/2013     IgM   125.0
+9897        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgM   352.0
+9898        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgM    90.0
+9899        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgM   673.0
+9900        Samp  <NA>    ERA001  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgM   124.0
+9901        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgM   305.0
+9902        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgM   197.5
+9903        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgM   438.5
+9904        Samp  <NA>    ERA001  NA             A/Tasmania/503/2020 (H3N2)     IgM   318.5
+9905        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgM   199.0
+9906        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgM   119.0
+9907        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgM   257.0
+9908        Samp  <NA>    ERA001  NA                    B/Washington/2/2019     IgM   132.0
+9909        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgM   421.0
+9910        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgM   140.5
+9911        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgM   592.0
+9912        Samp  <NA>    ERA001  NA            A/Wisconsin/588/2019 (H1N1)     IgM   272.0
+9913        Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgA    95.5
+9914        Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgA    99.5
+9915        Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgA   102.0
+9916        Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgA   102.5
+9917        Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgA   107.5
+9918        Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgA    83.0
+9919        Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgA   117.0
+9920        Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgA    87.0
+9921        Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgA   139.5
+9922        Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgA   104.5
+9923        Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgA   147.0
+9924        Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgA   112.0
+9925        Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgA    83.0
+9926        Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgA    66.0
+9927        Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgA    98.0
+9928        Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgA    81.0
+9929        Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgA   206.0
+9930        Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgA   100.0
+9931        Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgA   266.0
+9932        Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgA   119.5
+9933        Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgA   144.5
+9934        Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgA   120.0
+9935        Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgA   160.5
+9936        Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgA   139.5
+9937        Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgA   171.0
+9938        Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgA   130.0
+9939        Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgA   194.0
+9940        Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgA   125.0
+9941        Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgA   112.0
+9942        Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgA    94.5
+9943        Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgA   130.5
+9944        Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgA    94.0
+9945        Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgA   105.0
+9946        Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgA    94.0
+9947        Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgA   149.0
+9948        Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgA    94.0
+9949        Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgA   130.0
+9950        Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgA   117.0
+9951        Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgA   268.5
+9952        Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgA   233.0
+9953        Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgA   126.0
+9954        Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgA   129.0
+9955        Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgA   162.5
+9956        Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgA   117.0
+9957        Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgA   152.0
+9958        Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgA   118.5
+9959        Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgA   173.5
+9960        Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgA   151.0
+9961        Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgG  5462.0
+9962        Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgG  3105.5
+9963        Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgG  4873.0
+9964        Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgG  1602.0
+9965        Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgG  1752.0
+9966        Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgG  1295.0
+9967        Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgG  4162.0
+9968        Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgG  1979.0
+9969        Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgG  2094.0
+9970        Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgG  1405.0
+9971        Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgG  4310.0
+9972        Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgG  3391.0
+9973        Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgG  2442.0
+9974        Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgG   754.0
+9975        Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgG  4175.5
+9976        Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgG   435.0
+9977        Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgG  4609.0
+9978        Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgG  2930.0
+9979        Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgG 11660.0
+9980        Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgG  7840.0
+9981        Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgG  1060.0
+9982        Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgG   434.0
+9983        Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgG  7088.0
+9984        Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgG  1351.0
+9985        Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgG 14276.5
+9986        Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgG  9723.0
+9987        Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgG  6184.0
+9988        Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgG  3735.5
+9989        Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgG  3289.5
+9990        Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgG  1560.0
+9991        Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgG 14949.0
+9992        Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgG  2555.0
+9993        Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgG  3296.0
+9994        Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgG   406.5
+9995        Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgG  4480.5
+9996        Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgG   762.0
+9997        Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgG   926.0
+9998        Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgG   243.0
+9999        Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgG 10709.0
+10000       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgG  1049.5
+10001       Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgG  5685.0
+10002       Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgG  3372.0
+10003       Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgG  7368.5
+10004       Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgG  1704.0
+10005       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgG  1336.0
+10006       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgG   833.0
+10007       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgG 20690.0
+10008       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgG 16373.0
+10009       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG1    84.0
+10010       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG1    77.5
+10011       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG1    87.0
+10012       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG1    74.5
+10013       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG1    79.0
+10014       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG1    85.5
+10015       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG1    85.5
+10016       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG1    86.0
+10017       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG1   104.0
+10018       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG1   104.0
+10019       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG1   123.0
+10020       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG1   115.0
+10021       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG1    73.0
+10022       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG1    64.0
+10023       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG1    73.0
+10024       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG1    63.0
+10025       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG1    85.0
+10026       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG1    75.0
+10027       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG1   111.0
+10028       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG1    89.0
+10029       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG1   104.0
+10030       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG1   108.5
+10031       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG1   125.0
+10032       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG1   105.0
+10033       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG1   250.0
+10034       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG1   170.5
+10035       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG1   114.0
+10036       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG1   104.0
+10037       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG1    87.0
+10038       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG1    86.0
+10039       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG1   257.0
+10040       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG1    75.0
+10041       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG1    86.0
+10042       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG1    84.0
+10043       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG1   105.0
+10044       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG1    87.0
+10045       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG1    92.0
+10046       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG1    88.5
+10047       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG1   153.0
+10048       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG1    87.0
+10049       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG1   120.0
+10050       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG1   123.0
+10051       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG1   133.0
+10052       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG1   138.0
+10053       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG1   129.0
+10054       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG1   114.0
+10055       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG1   763.0
+10056       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG1   403.0
+10057       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG2    88.0
+10058       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG2    76.0
+10059       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG2    79.0
+10060       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG2    87.0
+10061       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG2    70.0
+10062       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG2    67.5
+10063       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG2    99.0
+10064       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG2    82.0
+10065       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG2    94.5
+10066       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG2   100.5
+10067       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG2   125.0
+10068       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG2   124.0
+10069       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG2    77.5
+10070       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG2    59.0
+10071       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG2    76.0
+10072       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG2    77.0
+10073       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG2    81.5
+10074       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG2    62.5
+10075       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG2   179.5
+10076       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG2   172.5
+10077       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG2   113.0
+10078       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG2    98.0
+10079       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG2   120.0
+10080       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG2   117.0
+10081       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG2   129.5
+10082       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG2   111.5
+10083       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG2   114.0
+10084       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG2   114.0
+10085       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG2    93.0
+10086       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG2    80.5
+10087       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG2   287.0
+10088       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG2    75.0
+10089       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG2    79.0
+10090       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG2    72.5
+10091       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG2   112.5
+10092       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG2    89.0
+10093       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG2    92.0
+10094       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG2    99.0
+10095       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG2   123.0
+10096       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG2   113.5
+10097       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG2   145.0
+10098       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG2   124.0
+10099       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG2   118.0
+10100       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG2   144.5
+10101       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG2   125.5
+10102       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG2   119.5
+10103       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG2   251.0
+10104       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG2   218.0
+10105       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG3   101.0
+10106       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG3    78.0
+10107       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG3  1203.5
+10108       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG3   454.5
+10109       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG3    97.0
+10110       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG3    86.0
+10111       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG3   279.0
+10112       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG3   271.0
+10113       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG3   134.5
+10114       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG3   107.0
+10115       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG3   338.0
+10116       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG3   261.5
+10117       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG3   100.0
+10118       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG3    75.5
+10119       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG3   310.0
+10120       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG3   121.0
+10121       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG3    93.0
+10122       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG3    88.0
+10123       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG3  1470.0
+10124       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG3  1389.0
+10125       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG3   240.5
+10126       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG3   133.5
+10127       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG3  1181.0
+10128       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG3   378.0
+10129       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG3   152.5
+10130       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG3   139.5
+10131       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG3   217.0
+10132       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG3   103.5
+10133       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG3   139.0
+10134       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG3    99.0
+10135       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG3  2854.5
+10136       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG3  1085.0
+10137       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG3   152.0
+10138       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG3   101.0
+10139       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG3  1265.0
+10140       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG3   686.0
+10141       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG3   238.0
+10142       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG3   121.0
+10143       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG3   569.0
+10144       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG3   304.0
+10145       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG3   157.0
+10146       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG3   128.0
+10147       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG3   988.0
+10148       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG3   415.0
+10149       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG3   133.0
+10150       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG3   116.0
+10151       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG3  6847.5
+10152       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG3  7049.0
+10153       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG4    90.0
+10154       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG4    96.0
+10155       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG4    81.0
+10156       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021    IgG4    80.0
+10157       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG4    82.0
+10158       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG4    63.0
+10159       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG4    77.0
+10160       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)    IgG4    82.0
+10161       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG4   100.0
+10162       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG4    94.0
+10163       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG4    98.0
+10164       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)    IgG4    96.0
+10165       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG4    77.5
+10166       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG4    69.5
+10167       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG4    64.0
+10168       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)    IgG4    59.0
+10169       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG4    69.0
+10170       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG4    71.0
+10171       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG4    80.5
+10172       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)    IgG4    69.5
+10173       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG4   118.5
+10174       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG4   111.0
+10175       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG4   105.0
+10176       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)    IgG4   119.5
+10177       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG4   111.0
+10178       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG4    88.0
+10179       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG4   100.5
+10180       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)    IgG4   110.0
+10181       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG4    86.0
+10182       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG4    77.0
+10183       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG4    89.0
+10184       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013    IgG4    73.0
+10185       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG4    91.0
+10186       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG4    77.0
+10187       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG4    87.0
+10188       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)    IgG4    78.0
+10189       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG4    95.0
+10190       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG4    94.0
+10191       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG4   101.5
+10192       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)    IgG4    94.0
+10193       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG4   146.0
+10194       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG4   124.0
+10195       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG4   136.0
+10196       Samp  <NA>    ERA002  NA                    B/Washington/2/2019    IgG4   118.0
+10197       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG4   125.0
+10198       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG4   119.5
+10199       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG4   125.0
+10200       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)    IgG4   138.0
+10201       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgM   347.0
+10202       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgM    95.0
+10203       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgM   547.0
+10204       Samp  <NA>    ERA002  NA                 B/Austria/1359417/2021     IgM    89.0
+10205       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgM   288.0
+10206       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgM    96.5
+10207       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgM   325.0
+10208       Samp  <NA>    ERA002  NA               A/Brisbane/2/2018 (H1N1)     IgM   122.0
+10209       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgM   251.0
+10210       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgM   124.0
+10211       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgM   308.5
+10212       Samp  <NA>    ERA002  NA             A/California/4/2009 (H1N1)     IgM   125.0
+10213       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgM   195.5
+10214       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgM   112.0
+10215       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgM   643.0
+10216       Samp  <NA>    ERA002  NA                 A/Darwin/9/2021 (H3N2)     IgM   167.0
+10217       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgM  1821.0
+10218       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgM   134.0
+10219       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgM  2406.0
+10220       Samp  <NA>    ERA002  NA A/Guangdong-Maonan/SWL1536/2019 (H1N1)     IgM   183.0
+10221       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgM   273.5
+10222       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgM   126.5
+10223       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgM   492.0
+10224       Samp  <NA>    ERA002  NA             A/Hong Kong/45/2019 (H3N2)     IgM   161.0
+10225       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgM  1051.0
+10226       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgM   140.0
+10227       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgM  3077.5
+10228       Samp  <NA>    ERA002  NA              A/Panama/2007/1999 (H3N2)     IgM   138.0
+10229       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgM  1049.0
+10230       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgM    99.0
+10231       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgM  2198.0
+10232       Samp  <NA>    ERA002  NA                     B/Phuket/3073/2013     IgM   127.0
+10233       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgM   785.0
+10234       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgM   101.0
+10235       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgM  2151.0
+10236       Samp  <NA>    ERA002  NA A/Singapore/INFIMH-16-0019/2016 (H3N2)     IgM   131.0
+10237       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgM   222.0
+10238       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgM   169.0
+10239       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgM   816.0
+10240       Samp  <NA>    ERA002  NA             A/Tasmania/503/2020 (H3N2)     IgM   514.5
+10241       Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgM   332.5
+10242       Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgM   125.0
+10243       Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgM   411.0
+10244       Samp  <NA>    ERA002  NA                    B/Washington/2/2019     IgM   143.5
+10245       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgM   846.0
+10246       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgM   136.0
+10247       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgM  1447.5
+10248       Samp  <NA>    ERA002  NA            A/Wisconsin/588/2019 (H1N1)     IgM   237.0
+Updating samples, ERA001, ERA002 , to QIV3.
+
+What 'Visit' days exist:
+
+   V1    V3    V4  <NA> 
+12600  7224  9072  4032 
+-------------------------------------------------------------------------------- 
+Converting 'Visit' to 'Day'.
+Table of 'Day':
+
+Control    D000    D030    D058 
+   4032   12600    7224    9072 
+
+Replace Strain-Protein tag
+
+        A/Brisbane/H1N1_HA       A/California/H1N1_HA       A/California/H1N1_NA           A/Darwin/H3N2_HA 
+                      4410                       4410                       1666                       2744 
+   A/Darwin/H3N2_HA_vacc22 A/Guangdong-Maonan/H1N1_HA        A/Hong Kong/H3N2_HA        A/Hong Kong/H3N2_NA 
+                      1666                       4410                       4410                       1666 
+          A/Panama/H3N2_HA        A/Singapore/H3N2_HA         A/Tasmania/H3N2_HA  A/Tasmania/H3N2_HA_vacc21 
+                      4410                       4410                       2744                       1666 
+       A/Wisconsin/H1N1_HA A/Wisconsin/H1N1_HA_vacc22               B/Austria_HA    B/Austria/Vic_HA_vacc22 
+                      2744                       1666                       2744                       1666 
+               B/Phuket_HA     B/Phuket/Yam_HA_vacc22            B/Washington_HA B/Washington/Vic_HA_vacc21 
+                      2744                       1666                       2744                       1666 
+                          Old              New
+1          A/Brisbane/H1N1_HA   pHA_A/Brisbane
+2        A/California/H1N1_HA pHA_A/California
+3        A/California/H1N1_NA pNA_A/California
+4            A/Darwin/H3N2_HA     pHA_A/Darwin
+5     A/Darwin/H3N2_HA_vacc22     pHA_A/Darwin
+6  A/Guangdong-Maonan/H1N1_HA  pHA_A/Guangdong
+7         A/Hong Kong/H3N2_HA  pHA_A/Hong Kong
+8         A/Hong Kong/H3N2_NA  pNA_A/Hong Kong
+9            A/Panama/H3N2_HA     pHA_A/Panama
+10        A/Singapore/H3N2_HA  pHA_A/Singapore
+11         A/Tasmania/H3N2_HA   pHA_A/Tasmania
+12  A/Tasmania/H3N2_HA_vacc21   pHA_A/Tasmania
+13        A/Wisconsin/H1N1_HA  pHA_A/Wisconsin
+14 A/Wisconsin/H1N1_HA_vacc22  pHA_A/Wisconsin
+15               B/Austria_HA    pHA_B/Austria
+16    B/Austria/Vic_HA_vacc22    pHA_B/Austria
+17                B/Phuket_HA     pHA_B/Phuket
+18     B/Phuket/Yam_HA_vacc22     pHA_B/Phuket
+19            B/Washington_HA pHA_B/Washington
+20 B/Washington/Vic_HA_vacc21 pHA_B/Washington
+
+Replacement complete:
+
+  pHA_A/Brisbane pHA_A/California     pHA_A/Darwin  pHA_A/Guangdong  pHA_A/Hong Kong     pHA_A/Panama  pHA_A/Singapore 
+            4410             4410             4410             4410             4410             4410             4410 
+  pHA_A/Tasmania  pHA_A/Wisconsin    pHA_B/Austria     pHA_B/Phuket pHA_B/Washington pNA_A/California  pNA_A/Hong Kong 
+            4410             4410             4410             4410             4410             1666             1666 
+
+================================================================================
+Outputing the full result data frame:
+	Dobaño-Aguilar_QIV-1-2-3_2024-07-19_20260312.csv
+Writing CSV of 56252 rows x 15 columns.
+
+Starting xyplot() routine for Pre-Vax vs Post-Vax:
+
+Completed: 2026-03-12 19:45:09 
+	Elapsed time: 4.281797 

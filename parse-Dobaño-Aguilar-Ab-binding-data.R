@@ -17,11 +17,10 @@ library(readxl)
 source('Controlled-Vocab.R')
 
 PROGRAM <- 'parse-Dobaño-Aguilar-Ab-binding-data.R'
-VERSION <- 'v2.1'
+VERSION <- 'v2.2'
 options(warn=1, width=132)
 
 runInfo <- collectRunInfo(programName=PROGRAM, version=VERSION)
-
 
 ## Translate shortened flu virus strain names to the WHO canonical form
 StrainName <- data.frame(
